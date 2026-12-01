@@ -9,7 +9,9 @@ These steps prepare raw device exports before the main processing pipeline runs.
 | `cirrus/`          | Zeiss Cirrus               | `cirrus.ps1` runs Zeiss's DICOM wrapper (Java with the MATLAB Runtime) on each raw export folder. Its output is the input to `cirrus/process_cirrus.py`.                                                                                                   |
 | `spectralis_octa/` | Heidelberg Spectralis OCTA | Batch wrapper around Heidelberg's SP-X DICOM converter, plus notebooks to repair a broken `DICOMDIR`. See [its README](spectralis_octa/README.md).                                                                                                         |
 
-Each script has a single data setting, `DATA_ROOT` (`$DataRoot` in the PowerShell scripts). Raw exports are read from `<DATA_ROOT>/<device>/raw` and written to `<DATA_ROOT>/<device>/input`, which is where the processing step reads from. Forward-slash paths work on Windows too (for example `D:/data`).
+The Topcon and Cirrus scripts each have a single data setting, `$DataRoot`. Raw exports are read from `<DataRoot>/<device>/raw` and written to `<DataRoot>/<device>/input`, which is where the processing step reads from. Forward-slash paths work on Windows too (for example `D:/data`).
+
+The Spectralis OCTA wrapper takes its input and output folders as arguments. Use `<DATA_ROOT>/spectralis_octa/raw` and `<DATA_ROOT>/spectralis_octa/input` to match the processing step. The Garmin scripts work directly in Azure storage.
 
 The vendor tools (the Topcon, Zeiss and Heidelberg converters) are proprietary and aren't included in this repository. Install them locally and set their locations, which are the other placeholders at the top of each script.
 
