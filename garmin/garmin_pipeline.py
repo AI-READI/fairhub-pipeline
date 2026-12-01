@@ -818,7 +818,7 @@ def pipeline(study_id: str, workers: int = 4, args: list = None):
     participant_filter_list_file = f"{study_id}/dependency/PatientID/AllParticipantIDs07-01-2023through05-01-2025.csv"
     logger = logging.Logwatch("fitness_tracker", print=True)
 
-    # dev_allowed_list = ["1025", "7060", "4233", "1081", "4033", "4077", "7352"]
+    # dev_allowed_list = ["<participant_id>", ...]
 
     # Get the list of blobs in the input folder
     file_system_client = azurelake.FileSystemClient.from_connection_string(

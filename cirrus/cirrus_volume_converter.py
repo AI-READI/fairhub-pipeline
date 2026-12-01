@@ -1,8 +1,6 @@
 import os
 
-
 import pydicom
-
 
 KEEP = 0
 BLANK = 1
@@ -409,6 +407,7 @@ def write_dicom(inputfile, protocol, dicom_dict_list, file_path):
     dataset.PerFrameFunctionalGroupsSequence = (
         inputfile.PerFrameFunctionalGroupsSequence
     )
+    dataset.DimensionOrganizationSequence = inputfile.DimensionOrganizationSequence
     dataset.DimensionIndexSequence = inputfile.DimensionIndexSequence
     dataset.AcquisitionMethodAlgorithmSequence = (
         inputfile.AcquisitionMethodAlgorithmSequence
@@ -488,7 +487,7 @@ def write_dicom(inputfile, protocol, dicom_dict_list, file_path):
 
             setattr(dataset, element_name, value)
 
-    pydicom.filewriter.write_file(file_path, dataset, write_like_original=False)
+    dataset.save_as(file_path, write_like_original=False)
 
 
 def convert_dicom(input, output):
@@ -510,6 +509,8 @@ def convert_dicom(input, output):
     )
     x = extract_dicom_dict(input, tags)
 
-    filename = input.split("/")[-1]
+    filename = os.path.basename(input)
 
-    write_dicom(input, conversion_rule, x, f"{output}/converted_{filename}")
+    write_dicom(
+        input, conversion_rule, x, os.path.join(output, f"converted_{filename}")
+    )

@@ -1,15 +1,16 @@
 import os
-import pydicom
+
 import numpy as np
-from PIL import Image
-from cirrus.cirrus_heightmap_converter_functional_groups import (
-    shared_functional_group_sequence,
-    per_frame_functional_groups_sequence,
+import pydicom
+from cirrus_heightmap_converter_functional_groups import (
     dimension_index_sequence,
     dimension_organization_sequence,
-    segment_sequence,
+    per_frame_functional_groups_sequence,
     referenced_series_sequence,
+    segment_sequence,
+    shared_functional_group_sequence,
 )
+from PIL import Image
 
 
 class ZeissSegmentationConverter:
@@ -509,7 +510,7 @@ heightmap = ConversionRule(
         Element("ContentDescription", "00700081", "LO"),
         Element("SegmentationType", "00620001", "CS", HARMONIZE, "HEIGHTMAP"),
         Element(
-            "SOPClassUID", "00080016", "UI", HARMONIZE, "1.2.840.10008.5.1.4.xxxxx.1"
+            "SOPClassUID", "00080016", "UI", HARMONIZE, "1.2.840.10008.5.1.4.1.1.66.8"
         ),
         Element("SOPInstanceUID", "00080018", "UI"),
         Element("SpecificCharacterSet", "00080005", "CS"),
@@ -728,7 +729,7 @@ def extract_dicom_dict(file, tags):
             "vr": "OB",
             "Value": [dataset.file_meta.FileMetaInformationVersion],
         },
-        "00020002": {"vr": "UI", "Value": ["1.2.840.10008.5.1.4.xxxxx.1"]},
+        "00020002": {"vr": "UI", "Value": ["1.2.840.10008.5.1.4.1.1.66.8"]},
         "00020003": {
             "vr": "UI",
             "Value": [dataset.file_meta.MediaStorageSOPInstanceUID],
@@ -844,7 +845,7 @@ def write_dicom(protocol, seg_dic, oct_dic, op_dic, seg_file, oct_file, file_pat
     dimension_organization_sequence(dataset, seg_dic, oct_dic)
     segment_sequence(dataset, seg_dic, oct_dic)
     referenced_series_sequence(dataset, seg_dic, oct_dic, op_dic)
-    pydicom.filewriter.write_file(file_path, dataset, write_like_original=False)
+    dataset.save_as(file_path, write_like_original=False)
 
 
 def convert_dicom(inputseg, inputoct, inputop, output):
@@ -881,8 +882,14 @@ def convert_dicom(inputseg, inputoct, inputop, output):
 
     z = extract_dicom_dict(inputop, ["0020000E", "00080016", "00080018"])
 
-    filename = inputseg.split("/")[-1]
+    filename = os.path.basename(inputseg)
 
     write_dicom(
-        conversion_rule, x, y, z, inputseg, inputoct, f"{output}/converted_{filename}"
+        conversion_rule,
+        x,
+        y,
+        z,
+        inputseg,
+        inputoct,
+        os.path.join(output, f"converted_{filename}"),
     )

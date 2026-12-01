@@ -7,7 +7,6 @@ import ecg.ecg_metadata as ecg_meta
 import ecg.ecg_dataplot as ecg_plot
 import ecg.ecg_utils as ecg_utils
 
-
 # Create logger with 'ecg'
 logger = logging.getLogger("ecg")
 logger.setLevel(logging.DEBUG)
@@ -37,12 +36,12 @@ class ECG(DataDomain):
             output_wfdb_folder (string): path to the final location for the *.wfdb and *.hea files
         Returns:
             conv_dict (dict): information on issues and output files, e.g.
-                {'participant_id': '9999',
+                {'participant_id': '<participant_id>',
                  'conversion_success': True,  # boolean
                  'conversion_issues': [],  # list or dict of issues TBD
                  'output_files': [destination_hea, destination_dat],
-                 'output_hea_file': '/folder_name/9999_ecg_32bcfd77.hea',
-                 'output_dat_file': '/folder_name/9999_ecg_32bcfd77.dat'
+                 'output_hea_file': '/folder_name/<participant_id>_ecg_<hash>.hea',
+                 'output_dat_file': '/folder_name/<participant_id>_ecg_<hash>.dat'
                 }
                 Note that the *.dat file will have the same base name as the *.hea file
         """
@@ -51,7 +50,9 @@ class ECG(DataDomain):
         conv_dict = ecg_conv.convert_ecg(
             input_path, temp_csv_folder, output_wfdb_folder
         )
-        pID = conv_dict["participant_id"]  # ToDo: sort out participantID and particpant_id
+        pID = conv_dict[
+            "participant_id"
+        ]  # ToDo: sort out participantID and particpant_id
         destination_hea = conv_dict["output_hea_file"]
         logger.info(f"ECG {pID} is associated with {input_path}")
         logger.info(
@@ -82,7 +83,9 @@ class ECG(DataDomain):
         suffix = Path(input_file).suffix.lower()
         if suffix == ".hea":
             logger.info(f"ECG metadata extraction started for {input_file}")
-            meta_dict = ecg_meta.extract_metadata(input_file, extended_meta=extended_meta)
+            meta_dict = ecg_meta.extract_metadata(
+                input_file, extended_meta=extended_meta
+            )
             logger.info(f"ECG metadata extraction completed for {input_file}")
             return meta_dict
 
@@ -117,7 +120,10 @@ class ECG(DataDomain):
                     for key, val in mdict.items():
                         # The standard format is <sex>Male</sex>, but the code contains additional precautions
                         key_lower = str(key).lower()
-                        is_gender_val = isinstance(val, str) and val.lower() in ["male", "female"]
+                        is_gender_val = isinstance(val, str) and val.lower() in [
+                            "male",
+                            "female",
+                        ]
                         if is_gender_val or "sex" in key_lower or "gender" in key_lower:
                             fout.write(f"{key}: redacted\n")
                         else:

@@ -1,7 +1,8 @@
 import os
-import pydicom
-import imaging.imaging_classifying_rules as imaging_classifying_rules
 
+import imaging_classifying_rules
+import pydicom
+from pydicom import dcmread, dcmwrite
 
 KEEP = 0
 BLANK = 1
@@ -487,7 +488,7 @@ def write_dicom(protocol, dicom_dict_list, file_path):
             value = pydicom.Sequence()
             element_name = pydicom.datadict.keyword_for_tag(key)
             setattr(dataset, element_name, value)
-    pydicom.filewriter.write_file(file_path, dataset, write_like_original=False)
+    dcmwrite(file_path, dataset, write_like_original=False)
 
 
 def convert_dicom(input, output):
@@ -519,12 +520,12 @@ def convert_dicom(input, output):
 
     try:
         x = extract_dicom_dict(input, tags)
-        filename = input.split("/")[-1]
+        filename = os.path.basename(input)
         b = imaging_classifying_rules.extract_dicom_entry(input)
         rule = imaging_classifying_rules.find_rule(input)
 
         convert = "no"
-        write_dicom(conversion_rule, x, f"{output}/converted_{filename}")
+        write_dicom(conversion_rule, x, os.path.join(output, f"converted_{filename}"))
         convert = "yes"
 
     except Exception as e:
@@ -535,7 +536,7 @@ def convert_dicom(input, output):
         "Rule": rule,
         "Converted": convert,
         "Input": input,
-        "Output": f"{output}/converted_{filename}",
+        "Output": os.path.join(output, f"converted_{filename}"),
     }
 
     return dic

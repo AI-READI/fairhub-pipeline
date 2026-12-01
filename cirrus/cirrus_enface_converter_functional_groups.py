@@ -162,7 +162,7 @@ def referenced_series_sequence(dataset, enface, seg, vol, opt, op):
 
     This function constructs a ReferencedSeriesSequence from the provided data and adds it to the specified DICOM dataset.
     It processes each of the provided lists (op, opt, vol, seg) and creates ReferencedInstanceSequence for each item in the lists.
-    If the ReferencedSOPClassUID is "1.2.840.10008.5.1.4.1.1.66.5", it is replaced with "1.2.840.10008.5.1.4.xxxxx.1".
+    If the ReferencedSOPClassUID is "1.2.840.10008.5.1.4.1.1.66.5", it is replaced with "1.2.840.10008.5.1.4.1.1.66.8".
 
     Returns:
         Nones
@@ -181,7 +181,7 @@ def referenced_series_sequence(dataset, enface, seg, vol, opt, op):
 
         if i is seg:
             referenced_instance_item.ReferencedSOPClassUID = (
-                "1.2.840.10008.5.1.4.xxxxx.1"
+                "1.2.840.10008.5.1.4.1.1.66.8"
             )
 
         referenced_instance_seq.append(referenced_instance_item)

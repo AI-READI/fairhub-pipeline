@@ -5,7 +5,6 @@ import os
 import wfdb
 import matplotlib.pyplot as plt
 
-
 dataplot_logger = logging.getLogger("ecg.dataplot")
 
 

@@ -64,7 +64,7 @@ particpants.tsv
 viz.json
 year3_person_ids.csv
 missing_ids_report.txt
-ucsd-s/spx-dicom-converter/
+preprocessing/spectralis_octa/spx-dicom-converter/
 AllParticipantIDs07-01-2023through05-01-2025.csv
 AllParticipantIDs_year_01-01-25-through-3_12-31-2025.csv
 DICOMDIR.HTM
@@ -85,3 +85,20 @@ Final Participant List.csv
 dicom_files-54m171.csv
 dicom_files_unique-54m171.csv
 dicom_date_stats-54m171.zip
+# Data, reports and participant lists must never be committed (may contain participant IDs).
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*_report.txt
+*_report.md
+retinal_common/info/
+flio/flio_uid_data.json
+# Device registry (no participant data) used by env_sensor
+!env_sensor/es_sensor_id.csv
+
+# Proprietary vendor converter software must never be committed.
+*.exe
+*.dll
+*.jar
+*.msi

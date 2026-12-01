@@ -1,16 +1,16 @@
 import os
-import imaging.imaging_classifying_rules as imaging_classifying_rules
 
+import imaging_classifying_rules
 import pydicom
-from spectralis.spectralis_ppol_oct_converter_functional_groups import (
-    shared_functional_group_sequence,
-    per_frame_functional_groups_sequence,
-    dimension_index_sequence,
+from pydicom import dcmread, dcmwrite
+from spectralis_ppol_oct_converter_functional_groups import (
     acquisition_device_type_code_sequence,
     anatomic_region_sequence,
+    dimension_index_sequence,
     dimension_organization_sequence,
+    per_frame_functional_groups_sequence,
+    shared_functional_group_sequence,
 )
-
 
 KEEP = 0
 BLANK = 1
@@ -492,7 +492,7 @@ def write_dicom(protocol, dicom_dict_list, file_path):
         anatomic_region_sequence(dataset, dicom_dict_list)
         dimension_organization_sequence(dataset, dicom_dict_list)
 
-    pydicom.filewriter.write_file(file_path, dataset, write_like_original=False)
+    dcmwrite(file_path, dataset, write_like_original=False)
 
 
 def convert_dicom(input, output):
@@ -527,9 +527,9 @@ def convert_dicom(input, output):
         b = imaging_classifying_rules.extract_dicom_entry(input)
         rule = imaging_classifying_rules.find_rule(input)
 
-        filename = input.split("/")[-1]
+        filename = os.path.basename(input)
         convert = "no"
-        write_dicom(conversion_rule, x, f"{output}/converted_{filename}")
+        write_dicom(conversion_rule, x, os.path.join(output, f"converted_{filename}"))
         convert = "yes"
 
     except Exception as e:
@@ -540,7 +540,7 @@ def convert_dicom(input, output):
         "Rule": rule,
         "Converted": convert,
         "Input": input,
-        "Output": f"{output}/converted_{filename}",
+        "Output": os.path.join(output, f"converted_{filename}"),
     }
 
     return dic

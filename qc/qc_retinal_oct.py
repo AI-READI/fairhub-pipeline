@@ -117,7 +117,9 @@ def check_placeholders(df, logger, label):
         count = df[column].map(is_placeholder).sum()
         if count:
             errors += int(count)
-            logger.error(f"{label}: '{column}' has {count} placeholder values (must always be filled)")
+            logger.error(
+                f"{label}: '{column}' has {count} placeholder values (must always be filled)"
+            )
         else:
             logger.info(f"{label}: '{column}' has no placeholder values")
 
@@ -135,7 +137,10 @@ def check_values(df, logger, label):
     errors = 0
 
     if "laterality" in df.columns:
-        bad = df.loc[~df["laterality"].astype(str).str.upper().isin(VALID_LATERALITY), "laterality"]
+        bad = df.loc[
+            ~df["laterality"].astype(str).str.upper().isin(VALID_LATERALITY),
+            "laterality",
+        ]
         if len(bad):
             errors += len(bad)
             logger.error(
@@ -152,13 +157,22 @@ def check_values(df, logger, label):
         bad_count = int((numeric.isna() | (numeric <= 0)).sum())
         if bad_count:
             errors += bad_count
-            logger.error(f"{label}: '{column}' has {bad_count} non-positive or non-numeric values")
+            logger.error(
+                f"{label}: '{column}' has {bad_count} non-positive or non-numeric values"
+            )
         else:
             logger.info(f"{label}: '{column}' values all positive")
 
-    for column in ["manufacturer", "manufacturers_model_name", "anatomic_region", "imaging"]:
+    for column in [
+        "manufacturer",
+        "manufacturers_model_name",
+        "anatomic_region",
+        "imaging",
+    ]:
         if column in df.columns:
-            logger.info(f"{label}: '{column}' values: {sorted(set(df[column].dropna().astype(str)))}")
+            logger.info(
+                f"{label}: '{column}' values: {sorted(set(df[column].dropna().astype(str)))}"
+            )
 
     return errors
 
@@ -192,7 +206,9 @@ def check_reference_uids(df, root, logger, label):
         for uid in unknown[:20]:
             logger.error(f"  Reference UID not in photography manifest: {uid}")
         if len(unknown) > 20:
-            logger.error(f"  ... and {len(unknown) - 20} more unresolved reference UIDs")
+            logger.error(
+                f"  ... and {len(unknown) - 20} more unresolved reference UIDs"
+            )
     return len(unknown)
 
 
@@ -202,7 +218,7 @@ def main():
     )
     parser.add_argument(
         "--root",
-        default=r"F:\TRITON_TRIO\final",
+        default=DEFAULT_ROOT,
         help="Path to the merged data root",
     )
     parser.add_argument(
@@ -215,13 +231,12 @@ def main():
     )
     args = parser.parse_args()
 
-
-
-
     root = Path(args.root)
     data_folder = root / "retinal_oct"
     manifest_path = data_folder / "manifest.tsv"
-    report_path = Path(args.report_file) if args.report_file else data_folder / "qc_report.txt"
+    report_path = (
+        Path(args.report_file) if args.report_file else data_folder / "qc_report.txt"
+    )
     add_file_handler(logger, report_path)
 
     logger.info(f"Root: {root}")
@@ -256,7 +271,9 @@ def main():
     # Own-folder filepath: every OCT DICOM under retinal_oct.
     if "filepath" in df.columns:
         missing_files, checked = check_filepath_column(df_paths, "filepath", root)
-        log_missing_files(logger, LABEL, "filepath", missing_files, checked, args.orphan_limit)
+        log_missing_files(
+            logger, LABEL, "filepath", missing_files, checked, args.orphan_limit
+        )
         errors += len(missing_files)
 
         # Scan the whole modality folder, not just one subfolder, so files in
@@ -280,13 +297,22 @@ def main():
             for path in orphans[: args.orphan_limit]:
                 logger.error(f"  Orphan file (not in manifest): {path}")
             if len(orphans) > args.orphan_limit:
-                logger.error(f"  ... and {len(orphans) - args.orphan_limit} more orphan files")
+                logger.error(
+                    f"  ... and {len(orphans) - args.orphan_limit} more orphan files"
+                )
 
     # Cross-folder reference: each OCT points back at a retinal_photography IR frame.
     if "reference_filepath" in df.columns:
-        missing_refs, checked = check_filepath_column(df_paths, "reference_filepath", root)
+        missing_refs, checked = check_filepath_column(
+            df_paths, "reference_filepath", root
+        )
         log_missing_files(
-            logger, LABEL, "reference_filepath", missing_refs, checked, args.orphan_limit
+            logger,
+            LABEL,
+            "reference_filepath",
+            missing_refs,
+            checked,
+            args.orphan_limit,
         )
         errors += len(missing_refs)
 

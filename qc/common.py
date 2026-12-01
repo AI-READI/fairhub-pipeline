@@ -12,7 +12,9 @@ logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)
 
 NOT_REPORTED = "Not reported"
 
-DEFAULT_ROOT = "/Volumes/Crucial X10/year4/merged"
+# Merged dataset export to check: the folder that holds retinal_photography/,
+# retinal_oct/ and retinal_octa/. Set it before running, or pass --root.
+DEFAULT_ROOT = "/path/to/data/merged"
 
 
 def get_logger(name: str) -> logging.Logger:
@@ -53,7 +55,10 @@ def check_filepath_column(df: pd.DataFrame, column: str, root: Path):
     missing = []
     checked = 0
     for idx, value in df[column].items():
-        if pd.isna(value) or str(value).strip().lower() in ("not reported", "not provided"):
+        if pd.isna(value) or str(value).strip().lower() in (
+            "not reported",
+            "not provided",
+        ):
             continue
         checked += 1
         if not resolve_path(root, value).exists():
@@ -105,11 +110,15 @@ def check_duplicates(df: pd.DataFrame, column: str, logger, label) -> int:
 
 
 def log_missing_files(logger, label, column, missing_rows, checked, limit=20):
-    logger.info(f"{label}: checked {checked} paths in '{column}', {len(missing_rows)} missing")
+    logger.info(
+        f"{label}: checked {checked} paths in '{column}', {len(missing_rows)} missing"
+    )
     for idx, value in missing_rows[:limit]:
         logger.error(f"  Row {idx}: file not found for '{column}': {value}")
     if len(missing_rows) > limit:
-        logger.error(f"  ... and {len(missing_rows) - limit} more missing '{column}' files")
+        logger.error(
+            f"  ... and {len(missing_rows) - limit} more missing '{column}' files"
+        )
 
 
 def print_summary(logger, label, error_count):
