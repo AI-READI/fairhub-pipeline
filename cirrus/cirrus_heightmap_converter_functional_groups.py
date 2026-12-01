@@ -106,8 +106,8 @@ def shared_functional_group_sequence(dataset, x, y, z):
 
     real_world_value_mapping_seq = pydicom.Sequence()
     real_world_value_mapping_item = pydicom.Dataset()
-    real_world_value_mapping_item.LUTExplanation = "pixel height in mm"
-    real_world_value_mapping_item.LUTLabel = "pixel in mm"
+    real_world_value_mapping_item.LUTExplanation = "HeightMap"
+    real_world_value_mapping_item.LUTLabel = "HeightMap"
     real_world_value_mapping_item.DoubleFloatRealWorldValueLastValueMapped = y[0][
         "00280011"
     ].value

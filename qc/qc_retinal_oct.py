@@ -202,7 +202,7 @@ def main():
     )
     parser.add_argument(
         "--root",
-        default=r"F:\TRITON_TRIO\final",
+        default=DEFAULT_ROOT,
         help="Path to the merged data root",
     )
     parser.add_argument(

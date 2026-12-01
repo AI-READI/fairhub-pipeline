@@ -16,6 +16,11 @@ pylibjpeg-libjpeg
 pylibjpeg-openjpeg
 tqdm
 
+# retinal imaging
+joblib
+matplotlib
+xlsxwriter
+
 # ecg
 sierraecg
 wfdb

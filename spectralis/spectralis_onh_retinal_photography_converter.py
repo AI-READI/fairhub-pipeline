@@ -1,6 +1,8 @@
 import os
+
+import imaging_classifying_rules
 import pydicom
-import imaging.imaging_classifying_rules as imaging_classifying_rules
+from pydicom import dcmread, dcmwrite
 
 KEEP = 0
 BLANK = 1
@@ -201,9 +203,7 @@ spectralis = ConversionRule(
             [
                 Element("CodeValue", "00080100", "SH", HARMONIZE, "81016008"),
                 Element("CodingSchemeDesignator", "00080102", "SH", HARMONIZE, "SCT"),
-                Element(
-                    "CodeMeaning", "00080104", "LO", HARMONIZE, "Optic nerver head"
-                ),
+                Element("CodeMeaning", "00080104", "LO", HARMONIZE, "Optic nerve head"),
             ],
         ),
         ElementList(
@@ -227,9 +227,9 @@ spectralis = ConversionRule(
             "00220006",
             "SQ",
             [
-                Element("CodeValue", "00080100", "SH", HARMONIZE, "255531009"),
-                Element("CodingSchemeDesignator", "00080102", "SH", HARMONIZE, "SCT"),
-                Element("CodeMeaning", "00080104", "LO", HARMONIZE, "Right gaze"),
+                Element("CodeValue", "00080100", "SH"),
+                Element("CodingSchemeDesignator", "00080102", "SH"),
+                Element("CodeMeaning", "00080104", "LO"),
             ],
         ),
     ],
@@ -329,6 +329,29 @@ def extract_dicom_dict(file, tags):
     dataset = pydicom.dcmread(file)
     dataset.PatientOrientation = ["L", "F"]
     dataset.ImageType = ["ORIGINAL", "PRIMARY", "", "INFRARED"]
+
+    seq = getattr(dataset, "PatientEyeMovementCommandCodeSequence", None)
+    if seq and len(seq) > 0:
+        item = seq[0]
+        item.CodingSchemeDesignator = "SCT"
+
+        lat = getattr(dataset, "ImageLaterality", None)
+        if lat == "R":
+            item.CodeValue = "255531009"
+            item.CodeMeaning = "Right gaze"
+        elif lat == "L":
+            item.CodeValue = "255530005"
+            item.CodeMeaning = "Left gaze"
+
+    # dataset.PatientEyeMovementCommandCodeSequence[0].CodingSchemeDesignator = "SCT"
+
+    # if dataset.ImageLaterality == "R":
+    #     dataset.PatientEyeMovementCommandCodeSequence[0].CodeValue = "255531009"
+    #     dataset.PatientEyeMovementCommandCodeSequence[0].CodeMeaning = "Right gaze"
+
+    # elif dataset.ImageLaterality == "L":
+    #     dataset.PatientEyeMovementCommandCodeSequence[0].CodeValue = "255530005"
+    #     dataset.PatientEyeMovementCommandCodeSequence[0].CodeMeaning = "Left gaze"
 
     header_elements = {
         "00020000": {
@@ -488,7 +511,7 @@ def write_dicom(protocol, dicom_dict_list, file_path):
             value = pydicom.Sequence()
             element_name = pydicom.datadict.keyword_for_tag(key)
             setattr(dataset, element_name, value)
-    pydicom.filewriter.write_file(file_path, dataset, write_like_original=False)
+    dcmwrite(file_path, dataset, write_like_original=False)
 
 
 def convert_dicom(input, output):
@@ -520,12 +543,12 @@ def convert_dicom(input, output):
     )
     try:
         x = extract_dicom_dict(input, tags)
-        filename = input.split("/")[-1]
+        filename = os.path.basename(input)
         b = imaging_classifying_rules.extract_dicom_entry(input)
         rule = imaging_classifying_rules.find_rule(input)
 
         convert = "no"
-        write_dicom(conversion_rule, x, f"{output}/converted_{filename}")
+        write_dicom(conversion_rule, x, os.path.join(output, f"converted_{filename}"))
         convert = "yes"
 
     except Exception as e:
@@ -536,7 +559,7 @@ def convert_dicom(input, output):
         "Rule": rule,
         "Converted": convert,
         "Input": input,
-        "Output": f"{output}/converted_{filename}",
+        "Output": os.path.join(output, f"converted_{filename}"),
     }
 
     return dic

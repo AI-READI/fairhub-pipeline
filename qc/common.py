@@ -12,7 +12,9 @@ logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)
 
 NOT_REPORTED = "Not reported"
 
-DEFAULT_ROOT = "/Volumes/Crucial X10/year4/merged"
+# Merged dataset export to check: the folder that holds retinal_photography/,
+# retinal_oct/ and retinal_octa/. Set it before running, or pass --root.
+DEFAULT_ROOT = "/path/to/data/merged"
 
 
 def get_logger(name: str) -> logging.Logger:

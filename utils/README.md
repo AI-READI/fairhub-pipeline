@@ -1,0 +1,11 @@
+# utils
+
+Shared helpers for the pipelines that use Azure Data Lake storage (CGM, ECG, Garmin and Spectralis OCTA).
+
+| File                    | Purpose                                                                                                                                                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `file_map_processor.py` | `FileMapProcessor` keeps a file map in the Azure dependency folder. It records each input file's last-modified time and the output files it produced. On later runs, inputs that haven't changed are skipped, inputs listed in the modality's ignore file are excluded, and outputs are checked. |
+| `dependency.py`         | `WorkflowFileDependencies` records which input files produced which output files                                                                                                                                                                                                                 |
+| `logwatch.py`           | `Logwatch` logger. It prints to the console and can also send messages to a remote log server.                                                                                                                                                                                                   |
+| `time_estimator.py`     | Progress and time-remaining estimates for long runs                                                                                                                                                                                                                                              |
+| `file_operations.py`    | Helpers to copy, move and list folders in Azure Data Lake storage                                                                                                                                                                                                                                |

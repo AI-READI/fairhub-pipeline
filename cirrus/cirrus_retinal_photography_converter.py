@@ -1,6 +1,6 @@
 import os
-import pydicom
 
+import pydicom
 
 KEEP = 0
 BLANK = 1
@@ -507,7 +507,7 @@ def write_dicom(protocol, dicom_dict_list, file_path):
             value = pydicom.Sequence()
             element_name = pydicom.datadict.keyword_for_tag(key)
             setattr(dataset, element_name, value)
-    pydicom.filewriter.write_file(file_path, dataset, write_like_original=False)
+    dataset.save_as(file_path, write_like_original=False)
 
 
 def convert_dicom(input, output):
@@ -530,6 +530,6 @@ def convert_dicom(input, output):
     )
     x = extract_dicom_dict(input, tags)
 
-    filename = input.split("/")[-1]
+    filename = os.path.basename(input)
 
-    write_dicom(conversion_rule, x, f"{output}/converted_{filename}")
+    write_dicom(conversion_rule, x, os.path.join(output, f"converted_{filename}"))
