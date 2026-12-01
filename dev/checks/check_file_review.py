@@ -106,9 +106,7 @@ def pipeline(review_file, output_file):
             found_paths = [("present", path)]
         else:
             moved = paths_by_name.get(posixpath.basename(path), [])
-            found_paths = [("present_elsewhere", p) for p in moved] or [
-                ("missing", "")
-            ]
+            found_paths = [("present_elsewhere", p) for p in moved] or [("missing", "")]
 
         for found, found_path in found_paths:
             problem = found not in expected_found[status]

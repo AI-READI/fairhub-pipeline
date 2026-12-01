@@ -3,9 +3,13 @@ import os
 import numpy as np
 import pydicom
 from cirrus_heightmap_converter_functional_groups import (
-    dimension_index_sequence, dimension_organization_sequence,
-    per_frame_functional_groups_sequence, referenced_series_sequence,
-    segment_sequence, shared_functional_group_sequence)
+    dimension_index_sequence,
+    dimension_organization_sequence,
+    per_frame_functional_groups_sequence,
+    referenced_series_sequence,
+    segment_sequence,
+    shared_functional_group_sequence,
+)
 from PIL import Image
 
 
@@ -881,5 +885,11 @@ def convert_dicom(inputseg, inputoct, inputop, output):
     filename = os.path.basename(inputseg)
 
     write_dicom(
-        conversion_rule, x, y, z, inputseg, inputoct, os.path.join(output, f"converted_{filename}")
+        conversion_rule,
+        x,
+        y,
+        z,
+        inputseg,
+        inputoct,
+        os.path.join(output, f"converted_{filename}"),
     )

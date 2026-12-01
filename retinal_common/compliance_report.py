@@ -94,7 +94,7 @@ def evaluate_compliance(rules, dicom_dict):
                 elif element_ref.condition == compliance_rules.PREFERRED:
                     result[element_ref.tag] = ActionNeeded.PREFERRED
 
-                #conditional tag
+                # conditional tag
                 elif isinstance(element_ref.condition, compliance_rules.MustTagExistIf):
                     if element_ref.condition.premise in dicom_dict:
                         if element_ref.condition.condition(
@@ -103,16 +103,14 @@ def evaluate_compliance(rules, dicom_dict):
                             if element_ref.tag in dicom_dict:
                                 result[element_ref.tag] = ActionNeeded.NONE
                             else:
-                                result[
-                                    element_ref.tag
-                                ] = ActionNeeded.TAG_NEEDED
+                                result[element_ref.tag] = ActionNeeded.TAG_NEEDED
 
                         else:
                             result[element_ref.tag] = ActionNeeded.NONE
                     else:
                         result[element_ref.tag] = ActionNeeded.PREFERRED
 
-                #conditional tag and value
+                # conditional tag and value
                 elif isinstance(element_ref.condition, compliance_rules.MustExistIf):
                     if element_ref.condition.premise in dicom_dict:
                         if element_ref.condition.condition(
@@ -124,9 +122,9 @@ def evaluate_compliance(rules, dicom_dict):
                                 else:
                                     result[element_ref.tag] = ActionNeeded.VALUE_NEEDED
                             else:
-                                result[
-                                    element_ref.tag
-                                ] = ActionNeeded.TAG_AND_VALUE_NEEDED
+                                result[element_ref.tag] = (
+                                    ActionNeeded.TAG_AND_VALUE_NEEDED
+                                )
 
                         else:
                             result[element_ref.tag] = ActionNeeded.NONE

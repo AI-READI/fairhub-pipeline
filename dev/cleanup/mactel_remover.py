@@ -24,11 +24,11 @@ MODALITIES = [
     # "..."
 ]
 
-MAX_DEPTH = 3                                  # modality / type / device
-ID_PATTERN = re.compile(r"^\d{4}$")            # any participant ID folder
-SELECT_PATTERN = re.compile(r"^[369]\d{3}$")   # IDs to delete
+MAX_DEPTH = 3  # modality / type / device
+ID_PATTERN = re.compile(r"^\d{4}$")  # any participant ID folder
+SELECT_PATTERN = re.compile(r"^[369]\d{3}$")  # IDs to delete
 
-DRY_RUN = False   # True = preview only, nothing is deleted
+DRY_RUN = False  # True = preview only, nothing is deleted
 
 
 def list_subdirs(fsc, path):
@@ -102,7 +102,9 @@ def main():
     selected = []
     for modality in MODALITIES:
         print(f"Scanning {modality}...", flush=True)
-        if not fsc.get_directory_client(posixpath.join(DATASET_ROOT, modality)).exists():
+        if not fsc.get_directory_client(
+            posixpath.join(DATASET_ROOT, modality)
+        ).exists():
             print(f"[WARN] {modality} not found, skipped", flush=True)
             continue
         found = scan(fsc, modality)

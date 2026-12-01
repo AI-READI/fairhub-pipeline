@@ -12,7 +12,6 @@ def convert_dicom(input_path: str, output_dir: str) -> str:
     if "LossyImageCompressionRatio" not in ds:
         ds.LossyImageCompression = "00"
 
-
     os.makedirs(output_dir, exist_ok=True)
     filename = os.path.basename(input_path)
     out_path = os.path.join(output_dir, f"converted_{filename}")

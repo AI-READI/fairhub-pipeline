@@ -12,7 +12,9 @@ def get_folder_ids(file_system_client, folder_path):
     return {str(p.name).split("/")[-1] for p in paths}
 
 
-def check_section(label, oct_folders, octa_folders, participant_ids, file_system_client):
+def check_section(
+    label, oct_folders, octa_folders, participant_ids, file_system_client
+):
     """Compute present/missing IDs for one cohort's OCT and OCTA (both unioned across folders)."""
     print(f"\n{'=' * 60}")
     print(f"Section: {label}")

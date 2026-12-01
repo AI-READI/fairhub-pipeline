@@ -20,7 +20,6 @@ import imaging_utils
 import pydicom
 from imaging_eidon_retinal_photography_root import Eidon
 
-
 # Folder that holds the data for this script. Set it before running.
 # Input is read from <DATA_ROOT>/eidon/input and output is written to
 # <DATA_ROOT>/eidon/output (deleted and recreated on every run).

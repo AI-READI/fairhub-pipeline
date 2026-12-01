@@ -20,7 +20,6 @@ import imaging_utils
 import pydicom
 from imaging_optomed_retinal_photography_root import Optomed
 
-
 # Folder that holds the data for this script. Set it before running.
 # Input is read from <DATA_ROOT>/optomed/input and output is written to
 # <DATA_ROOT>/optomed/output (deleted and recreated on every run).

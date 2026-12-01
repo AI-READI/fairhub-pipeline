@@ -80,9 +80,7 @@ def main():
         )
 
     if not os.path.isdir(input_folder):
-        raise SystemExit(
-            f"ERROR: Input folder does not exist:\n  {input_folder}"
-        )
+        raise SystemExit(f"ERROR: Input folder does not exist:\n  {input_folder}")
 
     os.makedirs(output_folder, exist_ok=True)
 

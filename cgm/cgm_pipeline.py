@@ -191,7 +191,7 @@ def worker(
                     "continuous_glucose_monitoring",
                     "dexcom_g6",
                     patient_id,
-                    f"{patient_id}_DEX.json"
+                    f"{patient_id}_DEX.json",
                 )
 
                 logger.debug(f"Copying {f2} to {output_file_path}")
@@ -301,7 +301,9 @@ def pipeline(study_id: str, workers: int = 4, args: list = None):
     processed_data_qc_folder = f"{study_id}/pooled-data/CGM2-qc"
     ignore_file = f"{study_id}/ignore/cgm.ignore"
     manifest_folder = f"{study_id}/pooled-data/CGM2-manifest"
-    participant_filter_list_file = f"{study_id}/dependency/PatientID/AllParticipantIDs_year_3_12-31-2025.csv"
+    participant_filter_list_file = (
+        f"{study_id}/dependency/PatientID/AllParticipantIDs_year_3_12-31-2025.csv"
+    )
 
     logger = logging.Logwatch("cgm", print=True)
 
@@ -347,14 +349,15 @@ def pipeline(study_id: str, workers: int = 4, args: list = None):
         if file_name.split(".")[-1] != "csv":
             continue
 
-        file_paths.append({
-            "file_path": os.path.join(input_folder, t),
-            "status": "failed",
-            "processed": False,
-            "convert_error": True,
-            "output_uploaded": False,
-            "qc_uploaded": True,
-            "output_files": [],
+        file_paths.append(
+            {
+                "file_path": os.path.join(input_folder, t),
+                "status": "failed",
+                "processed": False,
+                "convert_error": True,
+                "output_uploaded": False,
+                "qc_uploaded": True,
+                "output_files": [],
             }
         )
 

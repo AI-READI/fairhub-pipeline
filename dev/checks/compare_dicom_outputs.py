@@ -41,8 +41,15 @@ def flatten(dataset, prefix=""):
             for i, item in enumerate(elem.value):
                 result.update(flatten(item, f"{key}[{i}]."))
         elif elem.VR in BINARY_VRS:
-            raw = elem.value if isinstance(elem.value, bytes) else bytes(str(elem.value), "utf-8")
-            result[key] = (elem.keyword, f"<{len(raw)} bytes, sha256 {hashlib.sha256(raw).hexdigest()[:16]}>")
+            raw = (
+                elem.value
+                if isinstance(elem.value, bytes)
+                else bytes(str(elem.value), "utf-8")
+            )
+            result[key] = (
+                elem.keyword,
+                f"<{len(raw)} bytes, sha256 {hashlib.sha256(raw).hexdigest()[:16]}>",
+            )
         else:
             result[key] = (elem.keyword, str(elem.value))
     return result
@@ -66,7 +73,9 @@ def compare_files(path_a, path_b):
         elif key not in b:
             diffs.append(f"  only in A: {key} {a[key][0]} = {a[key][1]}")
         elif a[key][1] != b[key][1]:
-            diffs.append(f"  {key} {a[key][0]}:\n    A: {a[key][1]}\n    B: {b[key][1]}")
+            diffs.append(
+                f"  {key} {a[key][0]}:\n    A: {a[key][1]}\n    B: {b[key][1]}"
+            )
     return diffs
 
 

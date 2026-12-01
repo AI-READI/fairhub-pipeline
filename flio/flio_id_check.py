@@ -60,7 +60,9 @@ def check_file_with_path(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("-o", "--output", default="invalid_patient_ids_F.csv")
-    parser.add_argument("-u", "--unique-output", default="invalid_patient_ids_unique_F.csv")
+    parser.add_argument(
+        "-u", "--unique-output", default="invalid_patient_ids_unique_F.csv"
+    )
     parser.add_argument("-w", "--workers", type=int, default=os.cpu_count())
     args = parser.parse_args()
 
@@ -70,7 +72,9 @@ def main():
 
     invalid = 0
     unique = set()
-    with open(args.output, "w", newline="", encoding="utf-8-sig") as f, Pool(args.workers) as pool:
+    with open(args.output, "w", newline="", encoding="utf-8-sig") as f, Pool(
+        args.workers
+    ) as pool:
         writer = csv.writer(f)
         writer.writerow(["file_path", "patient_id", "issue"])
 

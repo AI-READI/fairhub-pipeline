@@ -23,7 +23,6 @@ from imaging_cirrus_root import Cirrus
 from pydicom.datadict import DicomDictionary, keyword_dict
 from pydicom.dataset import Dataset
 
-
 # Folder that holds the data for this script. Set it before running.
 # Input is read from <DATA_ROOT>/cirrus/input and output is written to
 # <DATA_ROOT>/cirrus/output.

@@ -22,7 +22,6 @@ from imaging_maestro2_triton_root import Maestro2_Triton
 from pydicom.datadict import DicomDictionary, keyword_dict
 from pydicom.dataset import Dataset
 
-
 # Folder that holds the data for this script. Set it before running.
 # Input is read from <DATA_ROOT>/<mode>/input and output is written to
 # <DATA_ROOT>/<mode>/output (deleted and recreated on every run), where

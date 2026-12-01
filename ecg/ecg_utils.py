@@ -9,6 +9,8 @@ import hashlib
 utils_logger = logging.getLogger("ecg.utils")
 
 ECG_LEADS_EXPECTED = 12
+
+
 class UnsupportedXmlFileError(RuntimeError):
     """Raised when the ECG XML file format is unsupported."""
 
@@ -208,16 +210,24 @@ def remove_ecg_waveform_text(my_dict: dict, verbosity: int = 0):
         if verbosity:
             utils_logger.info(
                 "Main waveform length before: %s",
-                len(my_dict["restingecgdata"]["waveforms"]["parsedwaveforms"].get("#text", "")),
+                len(
+                    my_dict["restingecgdata"]["waveforms"]["parsedwaveforms"].get(
+                        "#text", ""
+                    )
+                ),
             )
-        my_dict["restingecgdata"]["waveforms"]["parsedwaveforms"]["#text"] = "waveform removed"
-        
+        my_dict["restingecgdata"]["waveforms"]["parsedwaveforms"][
+            "#text"
+        ] = "waveform removed"
+
         repbeats = my_dict["restingecgdata"]["waveforms"]["repbeats"]["repbeat"]
         repbeat_list = repbeats if isinstance(repbeats, list) else [repbeats]
-        
+
         if len(repbeat_list) != ECG_LEADS_EXPECTED:
-            utils_logger.warning(f"Expected {ECG_LEADS_EXPECTED} leads, but found {len(repbeat_list)} in restingecgdata.")
-            
+            utils_logger.warning(
+                f"Expected {ECG_LEADS_EXPECTED} leads, but found {len(repbeat_list)} in restingecgdata."
+            )
+
         for beat in repbeat_list:
             if "waveform" in beat and "#text" in beat["waveform"]:
                 beat["waveform"]["#text"] = "repbeat waveform removed"
@@ -229,13 +239,15 @@ def remove_ecg_waveform_text(my_dict: dict, verbosity: int = 0):
                 len(my_dict["waveforms"]["parsedwaveforms"].get("#text", "")),
             )
         my_dict["waveforms"]["parsedwaveforms"]["#text"] = "waveform removed"
-        
+
         repbeats = my_dict["waveforms"]["repbeats"]["repbeat"]
         repbeat_list = repbeats if isinstance(repbeats, list) else [repbeats]
-        
+
         if len(repbeat_list) != ECG_LEADS_EXPECTED:
-            utils_logger.warning(f"Expected {ECG_LEADS_EXPECTED} leads, but found {len(repbeat_list)} in waveforms.")
-            
+            utils_logger.warning(
+                f"Expected {ECG_LEADS_EXPECTED} leads, but found {len(repbeat_list)} in waveforms."
+            )
+
         for beat in repbeat_list:
             if "waveform" in beat and "#text" in beat["waveform"]:
                 beat["waveform"]["#text"] = "repbeat waveform removed"
@@ -247,12 +259,18 @@ def remove_ecg_waveform_text(my_dict: dict, verbosity: int = 0):
                 len(my_dict.get("waveforms_parsedwaveforms_#text", "")),
             )
         my_dict["waveforms_parsedwaveforms_#text"] = "waveform removed"
-        
-        repbeat_keys = [k for k in my_dict.keys() if "waveform" in k and k.endswith("#text") and "repbeat" in k]
-        
+
+        repbeat_keys = [
+            k
+            for k in my_dict.keys()
+            if "waveform" in k and k.endswith("#text") and "repbeat" in k
+        ]
+
         if len(repbeat_keys) != ECG_LEADS_EXPECTED:
-            utils_logger.warning(f"Expected {ECG_LEADS_EXPECTED} leads, but found {len(repbeat_keys)} flattened repbeat waveform keys.")
-            
+            utils_logger.warning(
+                f"Expected {ECG_LEADS_EXPECTED} leads, but found {len(repbeat_keys)} flattened repbeat waveform keys."
+            )
+
         for k in repbeat_keys:
             my_dict[k] = "repbeat waveform removed"
 
@@ -272,7 +290,9 @@ def flatten_nested_dict(
             for index, sublist in enumerate(value, start=1):
                 if isinstance(sublist, dict) and sublist:
                     deeper = flatten_nested_dict(
-                        sublist, separator, prefix + key + separator + str(index) + separator
+                        sublist,
+                        separator,
+                        prefix + key + separator + str(index) + separator,
                     )
                     output_dict.update({key2: val2 for key2, val2 in deeper.items()})
                 else:
@@ -367,7 +387,9 @@ def fetch_key_metadata(ecg_file, extended_meta=False):
     key_items["data_acq_time"] = restingecg["dataacquisition"]["@time"]
 
     # variable items for manifest - this is 4 digit ID
-    key_items["participant_id"] = restingecg["patient"]["generalpatientdata"]["name"]["firstname"]
+    key_items["participant_id"] = restingecg["patient"]["generalpatientdata"]["name"][
+        "firstname"
+    ]
 
     # QC item
     key_items["long_id"] = restingecg["patient"]["generalpatientdata"]["patientid"]

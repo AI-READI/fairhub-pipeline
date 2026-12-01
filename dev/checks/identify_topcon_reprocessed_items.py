@@ -56,9 +56,7 @@ def classify(path: str):
     """Return (device, protocol_or_None) if path belongs to Triton/Maestro2, else None."""
     for device, folder in DEVICE_FOLDER_PATTERNS.items():
         if folder in path:
-            protocol = next(
-                (p for p in PROTOCOLS_BY_DEVICE[device] if p in path), None
-            )
+            protocol = next((p for p in PROTOCOLS_BY_DEVICE[device] if p in path), None)
             return device, protocol
     return None
 
@@ -124,7 +122,9 @@ def main():
     print()
 
     for device in ("maestro2", "triton"):
-        print(f"{device}: {device_counts[device]} files, {len(participants[device])} participants")
+        print(
+            f"{device}: {device_counts[device]} files, {len(participants[device])} participants"
+        )
         for modality, count in sorted(
             (m, c) for (d, m), c in modality_counts.items() if d == device
         ):

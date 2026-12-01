@@ -73,12 +73,8 @@ def convert_octa_dicom(input, outputfolder):
         dic = spectralis_octa_oct_converter.convert_dicom(input, outputfolder)
 
     elif "_heightmap_smooth.dcm" in input:
-        dic = spectralis_octa_heightmap_converter.convert_dicom(
-            input, outputfolder
-        )
+        dic = spectralis_octa_heightmap_converter.convert_dicom(input, outputfolder)
     elif "_enface.dcm" in input:
-        dic = spectralis_octa_enface_converter.convert_dicom(
-            input, outputfolder
-        )
+        dic = spectralis_octa_enface_converter.convert_dicom(input, outputfolder)
 
     return dic

@@ -22,12 +22,19 @@ def read(args):
     p, root = args
     try:
         # Read only the needed tags, skip pixel data for speed
-        ds = pydicom.dcmread(p, stop_before_pixels=True, specific_tags=["PatientID", "PatientName"])
+        ds = pydicom.dcmread(
+            p, stop_before_pixels=True, specific_tags=["PatientID", "PatientName"]
+        )
     except Exception:
         return None  # not a DICOM or unreadable -> skip
     # Folder levels relative to root: root/<batch_folder>/<sub_folder>/file
     parts = os.path.relpath(os.path.dirname(p), root).split(os.sep) + ["", ""]
-    return str(ds.get("PatientID", "")), str(ds.get("PatientName", "")), parts[0], parts[1]
+    return (
+        str(ds.get("PatientID", "")),
+        str(ds.get("PatientName", "")),
+        parts[0],
+        parts[1],
+    )
 
 
 def main():
@@ -44,9 +51,13 @@ def main():
 
     # Read DICOM headers in parallel across all CPU cores
     with Pool(WORKERS) as pool:
-        results = list(tqdm(
-            pool.imap_unordered(read, ((p, root) for p in files), chunksize=64),
-            total=len(files), desc="Reading DICOMs"))
+        results = list(
+            tqdm(
+                pool.imap_unordered(read, ((p, root) for p in files), chunksize=64),
+                total=len(files),
+                desc="Reading DICOMs",
+            )
+        )
 
     ok = [r for r in results if r]
     rows = set(ok)  # remove duplicate rows

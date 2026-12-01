@@ -54,7 +54,9 @@ def main():
     parser = argparse.ArgumentParser(
         description="QC the retinal_photography manifest.tsv against files on disk"
     )
-    parser.add_argument("--root", default=DEFAULT_ROOT, help="Path to the merged data root")
+    parser.add_argument(
+        "--root", default=DEFAULT_ROOT, help="Path to the merged data root"
+    )
     parser.add_argument(
         "--orphan-limit", type=int, default=20, help="Max orphan file paths to print"
     )
@@ -68,7 +70,9 @@ def main():
     root = Path(args.root)
     data_folder = root / "retinal_photography"
     manifest_path = data_folder / "manifest.tsv"
-    report_path = Path(args.report_file) if args.report_file else data_folder / "qc_report.txt"
+    report_path = (
+        Path(args.report_file) if args.report_file else data_folder / "qc_report.txt"
+    )
     add_file_handler(logger, report_path)
 
     logger.info(f"Root: {root}")
@@ -97,7 +101,9 @@ def main():
 
     if "filepath" in df.columns:
         missing_files, checked = check_filepath_column(df, "filepath", root)
-        log_missing_files(logger, LABEL, "filepath", missing_files, checked, args.orphan_limit)
+        log_missing_files(
+            logger, LABEL, "filepath", missing_files, checked, args.orphan_limit
+        )
         errors += len(missing_files)
 
         # Reverse check: files on disk that the manifest never references.
@@ -116,7 +122,9 @@ def main():
             for path in orphans[: args.orphan_limit]:
                 logger.error(f"  Orphan file (not in manifest): {path}")
             if len(orphans) > args.orphan_limit:
-                logger.error(f"  ... and {len(orphans) - args.orphan_limit} more orphan files")
+                logger.error(
+                    f"  ... and {len(orphans) - args.orphan_limit} more orphan files"
+                )
 
     print_summary(logger, LABEL, errors)
     sys.exit(0 if errors == 0 else 1)

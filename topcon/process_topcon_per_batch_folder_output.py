@@ -22,7 +22,6 @@ from imaging_maestro2_triton_root import Maestro2_Triton
 from pydicom.datadict import DicomDictionary, keyword_dict
 from pydicom.dataset import Dataset
 
-
 # Folder that holds the data for this script. Set it before running.
 # Input is read from <DATA_ROOT>/<mode>/input and output is written to
 # <DATA_ROOT>/<mode>/output (deleted and recreated on every run), where
@@ -149,7 +148,9 @@ def main():
         batch_output = os.path.join(output_folder, batch_name)
 
         # Define paths for each step within the main output folder
-        step2_folder = os.path.join(batch_output, "step2_organized")  # batch_output instead of output_folder
+        step2_folder = os.path.join(
+            batch_output, "step2_organized"
+        )  # batch_output instead of output_folder
         step3_folder = os.path.join(batch_output, "step3_converted_dicom")
         step4_folder = os.path.join(batch_output, "step4_final_structure")
         metadata_folder = os.path.join(batch_output, "metadata")
@@ -181,7 +182,8 @@ def main():
         step2_log_path = os.path.join(logs_folder, "step2_organized_log.csv")
 
         subfolders = imaging_utils.list_subfolders(
-            batch_folder)  # only this batch's subfolders (outer batch loop removed)
+            batch_folder
+        )  # only this batch's subfolders (outer batch loop removed)
         print("BATCH:", batch_folder, "-> found folder count:", len(subfolders))
         for folder in tqdm(subfolders, desc="Organizing Folders"):
 
@@ -215,7 +217,9 @@ def main():
             if not os.path.exists(output):
                 os.makedirs(output)
 
-            folders = imaging_utils.list_subfolders(os.path.join(step2_folder, protocol))
+            folders = imaging_utils.list_subfolders(
+                os.path.join(step2_folder, protocol)
+            )
 
             if len(folders) == 0:
                 continue

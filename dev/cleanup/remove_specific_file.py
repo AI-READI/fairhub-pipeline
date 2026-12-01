@@ -17,11 +17,11 @@ from azure.core.exceptions import AzureError
 import config
 
 container_name = "stage-final-container"
-root = "xxxx/"         # folder in the container the CSV paths start from
-CSV_FILE = r"/home/xxx.csv"    # local CSV with the paths
+root = "xxxx/"  # folder in the container the CSV paths start from
+CSV_FILE = r"/home/xxx.csv"  # local CSV with the paths
 PATH_COLUMN = "file_path"
 
-DRY_RUN = True   # True = preview only, nothing is deleted
+DRY_RUN = True  # True = preview only, nothing is deleted
 
 
 def read_paths():
@@ -72,7 +72,9 @@ def delete_files(fsc, paths):
             print(f"{prefix} [FAIL]    {path}: {e}", flush=True)
 
     action = "would delete" if DRY_RUN else "deleted"
-    print(f"\nDone. {action}: {done}, missing: {missing}, folders skipped: {folders}, failed: {failed}")
+    print(
+        f"\nDone. {action}: {done}, missing: {missing}, folders skipped: {folders}, failed: {failed}"
+    )
 
 
 def main():

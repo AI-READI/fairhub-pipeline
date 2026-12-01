@@ -51,9 +51,7 @@ def convert_dicom(folder, output):
             conversion_num += 1
 
         if i.endswith("7.3.dcm"):
-            maestro2_triton_heightmap_converter.convert_dicom(
-                i, output, uids_sorted[0]
-            )
+            maestro2_triton_heightmap_converter.convert_dicom(i, output, uids_sorted[0])
             conversion_num += 1
 
         if (

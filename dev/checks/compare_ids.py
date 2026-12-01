@@ -128,9 +128,7 @@ def write_oct_only_section(
         f"participant has OCT data in stage-one but no matching OCTA folder\n"
     )
     write_site_counts(f, oct_only)
-    f.write(
-        f"    In DICOMDIR ({len(in_dicomdir)}): raw data exists in DICOMDIR\n"
-    )
+    f.write(f"    In DICOMDIR ({len(in_dicomdir)}): raw data exists in DICOMDIR\n")
     write_site_counts(f, in_dicomdir, indent="      ")
     if in_dicomdir:
         f.write("      " + ", ".join(in_dicomdir) + "\n")
@@ -200,7 +198,9 @@ def write_markdown(
                 ("Missing from both", comp["missing_from_both"]),
             ]
             has_other = any(site_split(ids)["Other"] for _, ids in rows_data)
-            headers = ["Category", "Total", "UW", "UCSD", "UAB"] + (["Other"] if has_other else [])
+            headers = ["Category", "Total", "UW", "UCSD", "UAB"] + (
+                ["Other"] if has_other else []
+            )
 
             f.write(f"## {comp['label']}\n\n")
             f.write(_fmt_row(headers) + "\n")
@@ -214,8 +214,18 @@ def write_markdown(
             f.write("\n")
 
         for section_label, oct_only, in_dcm, not_in_dcm in [
-            ("Year 3 OCT Present but OCTA Absent", y3_oct_only, y3_in_dcm, y3_not_in_dcm),
-            ("Year 3+ OCT Present but OCTA Absent", y3p_oct_only, y3p_in_dcm, y3p_not_in_dcm),
+            (
+                "Year 3 OCT Present but OCTA Absent",
+                y3_oct_only,
+                y3_in_dcm,
+                y3_not_in_dcm,
+            ),
+            (
+                "Year 3+ OCT Present but OCTA Absent",
+                y3p_oct_only,
+                y3p_in_dcm,
+                y3p_not_in_dcm,
+            ),
         ]:
             sc_total = _site_counts(oct_only)
             f.write(f"## {section_label}\n\n")
@@ -230,7 +240,12 @@ def write_markdown(
                 ("No raw DICOMDIR entry", not_in_dcm),
             ]:
                 sc = _site_counts(ids)
-                f.write(_fmt_row([sub_label, f"{len(ids):,}", sc["UW"], sc["UCSD"], sc["UAB"]]) + "\n")
+                f.write(
+                    _fmt_row(
+                        [sub_label, f"{len(ids):,}", sc["UW"], sc["UCSD"], sc["UAB"]]
+                    )
+                    + "\n"
+                )
             f.write("\n")
 
     print(f"Markdown written to: {md_path}")
@@ -255,14 +270,20 @@ def pipeline() -> None:
     year3plus_oct = set(oct_octa["YEAR 3+"]["oct_present"])
     year3plus_octa = set(oct_octa["YEAR 3+"]["octa_present"])
 
-    def _oct_only_lists(oct: set, octa: set, dicomdir_ids: set) -> tuple[list, list, list]:
+    def _oct_only_lists(
+        oct: set, octa: set, dicomdir_ids: set
+    ) -> tuple[list, list, list]:
         oct_only = sorted(oct - octa, key=_sort_key)
         in_dcm = sorted((oct - octa) & dicomdir_ids, key=_sort_key)
         not_in_dcm = sorted((oct - octa) - dicomdir_ids, key=_sort_key)
         return oct_only, in_dcm, not_in_dcm
 
-    y3_oct_only, y3_in_dcm, y3_not_in_dcm = _oct_only_lists(year3_oct, year3_octa, dicomdir_year3)
-    y3p_oct_only, y3p_in_dcm, y3p_not_in_dcm = _oct_only_lists(year3plus_oct, year3plus_octa, dicomdir_year3plus)
+    y3_oct_only, y3_in_dcm, y3_not_in_dcm = _oct_only_lists(
+        year3_oct, year3_octa, dicomdir_year3
+    )
+    y3p_oct_only, y3p_in_dcm, y3p_not_in_dcm = _oct_only_lists(
+        year3plus_oct, year3plus_octa, dicomdir_year3plus
+    )
 
     comparisons = [
         diff_section(

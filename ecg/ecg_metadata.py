@@ -47,11 +47,13 @@ def extract_metadata(hea_file, extended_meta=False):
         for myline in f:
             myline = myline.strip()
             if myline.startswith("#"):
-                parts = myline[1:].strip().split(":", 1)  # machine_detail_description has more colons
+                parts = (
+                    myline[1:].strip().split(":", 1)
+                )  # machine_detail_description has more colons
                 if len(parts) == 2:
                     keyword = parts[0].strip()
                     val = parts[1].strip()
-                    
+
                     val = val.replace(":", " ")
 
                 hea_dict[keyword] = val.strip()  # everything goes into hea_dict

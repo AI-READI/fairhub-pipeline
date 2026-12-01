@@ -128,7 +128,11 @@ MUST_BE_FILLED_COLUMNS = [
     "associated_enface_4_file_path",
 ]
 
-POSITIVE_INT_COLUMNS = ["flow_cube_height", "flow_cube_width", "flow_cube_number_of_frames"]
+POSITIVE_INT_COLUMNS = [
+    "flow_cube_height",
+    "flow_cube_width",
+    "flow_cube_number_of_frames",
+]
 
 VALID_LATERALITY = {"L", "R"}
 
@@ -160,7 +164,9 @@ def check_placeholders(df, logger, label):
         count = int(df[column].map(is_placeholder).sum())
         if count:
             errors += count
-            logger.error(f"{label}: '{column}' has {count} placeholder values (must always be filled)")
+            logger.error(
+                f"{label}: '{column}' has {count} placeholder values (must always be filled)"
+            )
         else:
             logger.info(f"{label}: '{column}' has no placeholder values")
     return errors
@@ -171,7 +177,10 @@ def check_values(df, logger, label):
     errors = 0
 
     if "laterality" in df.columns:
-        bad = df.loc[~df["laterality"].astype(str).str.upper().isin(VALID_LATERALITY), "laterality"]
+        bad = df.loc[
+            ~df["laterality"].astype(str).str.upper().isin(VALID_LATERALITY),
+            "laterality",
+        ]
         if len(bad):
             errors += len(bad)
             logger.error(
@@ -188,13 +197,22 @@ def check_values(df, logger, label):
         bad_count = int((numeric.isna() | (numeric <= 0)).sum())
         if bad_count:
             errors += bad_count
-            logger.error(f"{label}: '{column}' has {bad_count} non-positive or non-numeric values")
+            logger.error(
+                f"{label}: '{column}' has {bad_count} non-positive or non-numeric values"
+            )
         else:
             logger.info(f"{label}: '{column}' values all positive")
 
-    for column in ["manufacturer", "manufacturers_model_name", "anatomic_region", "imaging"]:
+    for column in [
+        "manufacturer",
+        "manufacturers_model_name",
+        "anatomic_region",
+        "imaging",
+    ]:
         if column in df.columns:
-            logger.info(f"{label}: '{column}' values: {sorted(set(df[column].dropna().astype(str)))}")
+            logger.info(
+                f"{label}: '{column}' values: {sorted(set(df[column].dropna().astype(str)))}"
+            )
 
     return errors
 
@@ -209,12 +227,16 @@ def check_cross_reference_uids(df, root, logger, label):
 
         source_manifest = root / source_name / "manifest.tsv"
         if not source_manifest.exists():
-            logger.warning(f"{label}: {source_manifest} not found, skipping UID cross-check for '{uid_column}'")
+            logger.warning(
+                f"{label}: {source_manifest} not found, skipping UID cross-check for '{uid_column}'"
+            )
             continue
 
         source_df = load_manifest(source_manifest)
         if source_uid_column not in source_df.columns:
-            logger.warning(f"{label}: {source_name} manifest has no '{source_uid_column}', skipping")
+            logger.warning(
+                f"{label}: {source_name} manifest has no '{source_uid_column}', skipping"
+            )
             continue
 
         source_uids = set(source_df[source_uid_column].dropna().astype(str))
@@ -230,7 +252,9 @@ def check_cross_reference_uids(df, root, logger, label):
         if unresolved:
             errors += len(unresolved)
             for uid in unresolved[:20]:
-                logger.error(f"  {uid_column}: UID not in {source_name} manifest: {uid}")
+                logger.error(
+                    f"  {uid_column}: UID not in {source_name} manifest: {uid}"
+                )
             if len(unresolved) > 20:
                 logger.error(f"  ... and {len(unresolved) - 20} more unresolved")
 
@@ -264,7 +288,9 @@ def main():
     root = Path(args.root)
     data_folder = root / "retinal_octa"
     manifest_path = data_folder / "manifest.tsv"
-    report_path = Path(args.report_file) if args.report_file else data_folder / "qc_report.txt"
+    report_path = (
+        Path(args.report_file) if args.report_file else data_folder / "qc_report.txt"
+    )
     add_file_handler(logger, report_path)
 
     logger.info(f"Root: {root}")
@@ -288,22 +314,30 @@ def main():
     else:
         logger.info("All required columns present")
 
-    errors += check_nulls(df, ["person_id", "flow_cube_sop_instance_uid"], logger, LABEL)
+    errors += check_nulls(
+        df, ["person_id", "flow_cube_sop_instance_uid"], logger, LABEL
+    )
     errors += check_duplicates(df, "flow_cube_sop_instance_uid", logger, LABEL)
     errors += check_placeholders(df, logger, LABEL)
     errors += check_values(df, logger, LABEL)
     errors += check_cross_reference_uids(df, root, logger, LABEL)
 
-    all_filepath_columns = OCTA_LOCAL_FILEPATH_COLUMNS + CROSS_REFERENCE_FILEPATH_COLUMNS
+    all_filepath_columns = (
+        OCTA_LOCAL_FILEPATH_COLUMNS + CROSS_REFERENCE_FILEPATH_COLUMNS
+    )
     referenced_local_paths = set()
 
     for column in all_filepath_columns:
         if column not in df.columns:
-            logger.warning(f"{LABEL}: column '{column}' missing from manifest, skipping")
+            logger.warning(
+                f"{LABEL}: column '{column}' missing from manifest, skipping"
+            )
             continue
 
         missing_files, checked = check_filepath_column(df, column, root)
-        log_missing_files(logger, LABEL, column, missing_files, checked, args.orphan_limit)
+        log_missing_files(
+            logger, LABEL, column, missing_files, checked, args.orphan_limit
+        )
         errors += len(missing_files)
 
         if column in OCTA_LOCAL_FILEPATH_COLUMNS:
@@ -332,7 +366,9 @@ def main():
         for path in orphans[: args.orphan_limit]:
             logger.error(f"  Orphan file (not in manifest): {path}")
         if len(orphans) > args.orphan_limit:
-            logger.error(f"  ... and {len(orphans) - args.orphan_limit} more orphan files")
+            logger.error(
+                f"  ... and {len(orphans) - args.orphan_limit} more orphan files"
+            )
 
     print_summary(logger, LABEL, errors)
     sys.exit(0 if errors == 0 else 1)

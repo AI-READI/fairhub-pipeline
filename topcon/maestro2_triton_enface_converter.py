@@ -44,7 +44,7 @@ new_names_dict = dict([(val[4], tag) for tag, val in new_dict_items.items()])
 keyword_dict.update(new_names_dict)
 
 
-def convert_dicom (input_path: str, output_dir: str, op, opt, vol, seg):
+def convert_dicom(input_path: str, output_dir: str, op, opt, vol, seg):
 
     ds = pydicom.dcmread(input_path)
 
@@ -69,7 +69,9 @@ def convert_dicom (input_path: str, output_dir: str, op, opt, vol, seg):
         ref_item = ref_seq_elem.value[0]  # put under the first (0008,114C) item
 
         if SEG_PROP_SEQ_TAG not in ref_item:
-            ref_item.add(DataElement(SEG_PROP_SEQ_TAG, "SQ", deepcopy(seg_prop_elem.value)))
+            ref_item.add(
+                DataElement(SEG_PROP_SEQ_TAG, "SQ", deepcopy(seg_prop_elem.value))
+            )
 
         # remove from the top-level so it's a true move
         del item[SEG_PROP_SEQ_TAG]
@@ -86,7 +88,9 @@ def convert_dicom (input_path: str, output_dir: str, op, opt, vol, seg):
 
         referenced_instance_item = pydicom.Dataset()
         referenced_instance_item.ReferencedSOPClassUID = dss[Tag(0x0008, 0x0016)].value
-        referenced_instance_item.ReferencedSOPInstanceUID = dss[Tag(0x0008, 0x0018)].value
+        referenced_instance_item.ReferencedSOPInstanceUID = dss[
+            Tag(0x0008, 0x0018)
+        ].value
         referenced_instance_seq.append(referenced_instance_item)
 
         referenced_series_item = pydicom.Dataset()
@@ -96,15 +100,14 @@ def convert_dicom (input_path: str, output_dir: str, op, opt, vol, seg):
         referenced_series_seq.append(referenced_series_item)
 
     ds.ReferencedSeriesSequence = referenced_series_seq
-    
+
     if "LossyImageCompressionRatio" not in ds:
         ds.LossyImageCompression = "00"
 
     os.makedirs(output_dir, exist_ok=True)
     filename = os.path.basename(input_path)
     out_path = os.path.join(output_dir, f"converted_{filename}")
-    
+
     dcmwrite(out_path, ds, write_like_original=False)
 
     return out_path
-

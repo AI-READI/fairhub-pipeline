@@ -239,10 +239,11 @@ def convert_ecg(ecg_xml_path, temp_csv_folder, output_wfdb_folder):
     conv_dict["conversion_success"] = True
     conv_dict["conversion_issues"] = []
 
-    conv_dict["qc_meta"] = {'data_acq_date': key_meta['data_acq_date'],
-                            'data_acq_time' : key_meta['data_acq_time'],
-                            'aireadi_id' : key_meta['long_id'],
-                            # 'firstname' : key_meta['firstname'] -- already returned as 'participant_id'
-                            }
+    conv_dict["qc_meta"] = {
+        "data_acq_date": key_meta["data_acq_date"],
+        "data_acq_time": key_meta["data_acq_time"],
+        "aireadi_id": key_meta["long_id"],
+        # 'firstname' : key_meta['firstname'] -- already returned as 'participant_id'
+    }
 
     return conv_dict  # pID, dest_hea

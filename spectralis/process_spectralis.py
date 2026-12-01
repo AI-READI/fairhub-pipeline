@@ -20,7 +20,6 @@ import imaging_utils
 import pydicom
 from imaging_spectralis_root import Spectralis
 
-
 # Folder that holds the data for this script. Set it before running.
 # Input is read from <DATA_ROOT>/spectralis/input and output is written to
 # <DATA_ROOT>/spectralis/output (deleted and recreated on every run).
