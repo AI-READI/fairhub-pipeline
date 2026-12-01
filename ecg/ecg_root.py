@@ -36,12 +36,12 @@ class ECG(DataDomain):
             output_wfdb_folder (string): path to the final location for the *.wfdb and *.hea files
         Returns:
             conv_dict (dict): information on issues and output files, e.g.
-                {'participant_id': '9999',
+                {'participant_id': '<participant_id>',
                  'conversion_success': True,  # boolean
                  'conversion_issues': [],  # list or dict of issues TBD
                  'output_files': [destination_hea, destination_dat],
-                 'output_hea_file': '/folder_name/9999_ecg_32bcfd77.hea',
-                 'output_dat_file': '/folder_name/9999_ecg_32bcfd77.dat'
+                 'output_hea_file': '/folder_name/<participant_id>_ecg_<hash>.hea',
+                 'output_dat_file': '/folder_name/<participant_id>_ecg_<hash>.dat'
                 }
                 Note that the *.dat file will have the same base name as the *.hea file
         """

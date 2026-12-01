@@ -1,7 +1,7 @@
 """One-off check that Azure matches a file review: bad files gone, good files kept.
 
 Reads a review CSV (status,device,study_date,file_path,reason) whose file_path
-values are local paths like "G:\\dataset\\retinal_oct\\...\\7777\\file.dcm".
+values are local paths like "G:\\dataset\\retinal_oct\\...\\<participant_id>\\file.dcm".
 The local prefix is stripped and the rest is joined to root_folder to get the
 path in the container. Every folder that holds a reviewed file is listed once,
 and each file is found:
@@ -26,7 +26,7 @@ container_name = "stage-one"
 root_folder = "AI-READI/phase1+phase2+Year3/"
 local_prefix = "G:\\dataset\\"
 
-default_review_file = "7777_file_review.csv"
+default_review_file = "file_review.csv"
 default_output_file = "file_review_check.csv"
 
 # Review statuses this script checks, and the found states that are expected

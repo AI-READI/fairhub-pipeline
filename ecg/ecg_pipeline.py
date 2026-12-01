@@ -151,7 +151,7 @@ def worker(
                 f"Uploading outputs of {original_file_name} to {processed_data_output_folder}"
             )
 
-            # file is in the format 1001_ecg_25aafb4b.dat
+            # file is in the format <participant_id>_ecg_<hash>.dat
 
             workflow_output_files = []
 
