@@ -75,7 +75,7 @@ def customize_selfdoc_header(chdr, header_template_file=None):
         + str(round(observation_extent, 1)),
         "# environmental_sensor_firmware_version": ": " + chdr["fw_version"],
     }
-    
+
     if "hw_ver" in chdr:
         ch["# environmental_sensor_hardware_version"] = ": " + str(chdr["hw_ver"])
 
@@ -305,11 +305,11 @@ def convert_env_sensor(
 
     file_errors = s["t"].get("err_dict_from_read_files", {})
     for fname, f_err in file_errors.items():
-        if f_err.get('has_html'):
+        if f_err.get("has_html"):
             total_html_files += 1
-        if f_err.get('has_apple'):
+        if f_err.get("has_apple"):
             total_apple_files += 1
-        if f_err.get('has_public'):
+        if f_err.get("has_public"):
             total_public_files += 1
 
     s["html_count"] = total_html_files
@@ -337,7 +337,9 @@ def convert_env_sensor(
     # data will be in s['t']['data_list']
     s = es_utils.pipeline_filter_visit_dates(s)
 
-    if (0):  # major issue .. many lines dropped; need to remove this or fix it another way
+    if (
+        0
+    ):  # major issue .. many lines dropped; need to remove this or fix it another way
         # Check the values for the column "screen". Any lines with a value other than 0 or 1
         # should be flagged as corrupt and removed.
         if s["t"].get("data_list") and s["t"].get("col_name_list"):
@@ -347,11 +349,16 @@ def convert_env_sensor(
                 corrupt_count = 0
                 for line in s["t"]["data_list"]:
                     parts = line.split(",")
-                    if len(parts) > screen_idx and parts[screen_idx].strip() in ("0", "1", "0.0", "1.0"):
+                    if len(parts) > screen_idx and parts[screen_idx].strip() in (
+                        "0",
+                        "1",
+                        "0.0",
+                        "1.0",
+                    ):
                         filtered_data.append(line)
                     else:
                         corrupt_count += 1
-                
+
                 if corrupt_count > 0:
                     s["t"]["conversion_issues"].append(
                         f"WARNING: Removed {corrupt_count} corrupt data lines where 'screen' != 0 or 1"
@@ -359,7 +366,9 @@ def convert_env_sensor(
                 s["t"]["data_list"] = filtered_data
                 s["r"]["num_rows"] = len(filtered_data)
             except ValueError:
-                s["t"]["conversion_issues"].append("WARNING: 'screen' column not found for filtering")
+                s["t"]["conversion_issues"].append(
+                    "WARNING: 'screen' column not found for filtering"
+                )
 
     # QA for measured values is intentionally deferred until the range checks are implemented.
     # The data values are still treated as strings at this stage.
@@ -372,12 +381,18 @@ def convert_env_sensor(
     s["nfiles_start"] = s["t"].get("num_orig_files", 0)
     s["nfiles_dropoutsidewindow"] = s.get("nfiles_dropoutsidewindow", 0)
     final_files = len(s["t"].get("file_list", []))
-    s["nfiles_dropother"] = max(0, s["nfiles_start"] - s["nfiles_dropoutsidewindow"] - final_files)
+    s["nfiles_dropother"] = max(
+        0, s["nfiles_start"] - s["nfiles_dropoutsidewindow"] - final_files
+    )
 
     # cleanup
     if not extended_conv_dict:
-        s["t"]["fw_version_list"] = []  # list of all FW versions found in the headers of raw csv files
-        s["t"]["sen55_list"] = []  # list of all SEN55 IDs found in the headers of raw csv files
+        s["t"][
+            "fw_version_list"
+        ] = []  # list of all FW versions found in the headers of raw csv files
+        s["t"][
+            "sen55_list"
+        ] = []  # list of all SEN55 IDs found in the headers of raw csv files
         s["t"]["column_dict"] = []  # is this still used
         s["t"]["data_list"] = []  # consumes a lot of memory - delete if not needed
         s.pop("t", None)  # completely remove 't'
