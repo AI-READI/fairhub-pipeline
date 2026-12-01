@@ -24,9 +24,17 @@ The CGM, ECG and Garmin pipelines use Azure Data Lake storage. The retinal imagi
 
 ```text
 .
-├── cgm/ ecg/ env_sensor/ garmin/          # one folder per modality
-├── eidon/ optomed/ topcon/ cirrus/        #   (retinal imaging devices)
-├── spectralis/ spectralis_octa/ flio/
+├── cgm/
+├── ecg/
+├── env_sensor/
+├── garmin/
+├── eidon/
+├── optomed/
+├── topcon/
+├── cirrus/
+├── spectralis/
+├── spectralis_octa/
+├── flio/
 ├── retinal_common/        # shared retinal imaging code and post-processing notebooks
 ├── preprocessing/         # raw-export preparation, one folder per modality that needs it
 ├── publish_pipeline/      # dataset-level metadata (README, dataset_description, …) and DOI registration
