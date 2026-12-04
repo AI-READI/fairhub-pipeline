@@ -1,6 +1,19 @@
-title: fairhub-pipeline
+title: AI-READI Dataset Processing Scripts
 authors:
-  - given-names: AI-READI Consortium
+  - given-names: Sanjay
+    family-names: Soundarajan
+    email: ssoundarajan@calmi2.org
+    affiliation: Fair Data Innovations Hub, California Medical Innovations Institute
+  - given-names: Aydan
+    family-names: Gasimova
+    email: agasimova@calmi2.org
+    affiliation: Fair Data Innovations Hub, California Medical Innovations Institute
+  - given-names: Nayoon
+    family-names: Gim
+    affiliation: "University of Washington: Seattle"
+  - given-names: Jamie
+    family-names: Shaffer
+    affiliation: "University of Washington: Seattle"
 cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata from this file.
 type: software

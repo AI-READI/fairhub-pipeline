@@ -1,15 +1,57 @@
 {
-  "name": "fairhub-pipeline",
+  "name": "AI-READI Dataset Processing Scripts",
   "@context": "https://w3id.org/codemeta/3.0",
   "author": [
     {
-      "id": "_:author_1",
-      "givenName": "AI-READI Consortium",
+      "affiliation": {
+        "name": "Fair Data Innovations Hub, California Medical Innovations Institute",
+        "type": "Organization"
+      },
+      "email": "ssoundarajan@calmi2.org",
+      "familyName": "Soundarajan",
+      "id": "https://orcid.org/0000-0003-2829-8032",
+      "givenName": "Sanjay",
+      "type": "Person"
+    },
+    {
+      "affiliation": {
+        "name": "Fair Data Innovations Hub, California Medical Innovations Institute",
+        "type": "Organization"
+      },
+      "email": "agasimova@calmi2.org",
+      "familyName": "Gasimova",
+      "id": "https://orcid.org/0009-0001-6902-097X",
+      "givenName": "Aydan",
+      "type": "Person"
+    },
+    {
+      "affiliation": {
+        "name": "University of Washington: Seattle",
+        "type": "Organization"
+      },
+      "familyName": "Gim",
+      "id": "https://orcid.org/0000-0001-6169-7452",
+      "givenName": "Nayoon",
+      "type": "Person"
+    },
+    {
+      "affiliation": {
+        "name": "University of Washington: Seattle",
+        "type": "Organization"
+      },
+      "familyName": "Shaffer",
+      "id": "https://orcid.org/0000-0003-4045-7665",
+      "givenName": "Jamie",
       "type": "Person"
     },
     {
       "roleName": "Developer",
-      "schema:author": "_:author_1",
+      "schema:author": "https://orcid.org/0000-0003-2829-8032",
+      "type": "Role"
+    },
+    {
+      "roleName": "Developer",
+      "schema:author": "https://orcid.org/0009-0001-6902-097X",
       "type": "Role"
     }
   ],
