@@ -1,0 +1,37 @@
+{
+  "name": "fairhub-pipeline",
+  "@context": "https://w3id.org/codemeta/3.0",
+  "author": [
+    {
+      "id": "_:author_1",
+      "givenName": "AI-READI Consortium",
+      "type": "Person"
+    },
+    {
+      "roleName": "Developer",
+      "schema:author": "_:author_1",
+      "type": "Role"
+    }
+  ],
+  "codeRepository": "https://github.com/AI-READI/fairhub-pipeline",
+  "dateCreated": "2023-11-18",
+  "description": "Data processing scripts for the AI-READI dataset",
+  "issueTracker": "https://github.com/AI-READI/fairhub-pipeline/issues",
+  "keywords": [
+    "AI-READI",
+    "Data Processing"
+  ],
+  "license": "https://spdx.org/licenses/MIT",
+  "operatingSystem": [
+    "Ubuntu"
+  ],
+  "programmingLanguage": [
+    "Python",
+    "Jupyter Notebook",
+    "PowerShell",
+    "Batchfile",
+    "Shell"
+  ],
+  "version": "v1",
+  "type": "SoftwareSourceCode"
+}

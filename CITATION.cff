@@ -1,0 +1,13 @@
+title: fairhub-pipeline
+authors:
+  - given-names: AI-READI Consortium
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+abstract: Data processing scripts for the AI-READI dataset
+keywords:
+  - AI-READI
+  - Data Processing
+license: MIT
+repository-code: https://github.com/AI-READI/fairhub-pipeline
+version: v1
