@@ -55,9 +55,13 @@
       "type": "Role"
     }
   ],
+  "codemeta:isSourceCodeOf": {
+    "id": "Fairhub.io"
+  },
   "codeRepository": "https://github.com/AI-READI/fairhub-pipeline",
   "dateCreated": "2023-11-18",
   "description": "Data processing scripts for the AI-READI dataset",
+  "developmentStatus": "inactive",
   "issueTracker": "https://github.com/AI-READI/fairhub-pipeline/issues",
   "keywords": [
     "AI-READI",
