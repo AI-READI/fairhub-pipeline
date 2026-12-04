@@ -7,7 +7,7 @@ Each data modality has its own top-level folder with its processing code. Modali
 | Modality                                      | Folder             | Entry point                                                                  | Preprocessing                    |
 | --------------------------------------------- | ------------------ | ---------------------------------------------------------------------------- | -------------------------------- |
 | CGM                                           | `cgm/`             | `cgm_pipeline.py`                                                            |                                  |
-| ECG                                           | `ecg/`             | `ecg_pipeline.py`                                                            |                                  |
+| ECG                                           | `ecg/`             | `ecg_root.py` (see `pipeline_demo_ecg.ipynb`)                                |                                  |
 | Environmental sensor                          | `env_sensor/`      | `es_root.py` (see `pipeline_demo_env.ipynb`)                                 |                                  |
 | Garmin                                        | `garmin/`          | `garmin_pipeline.py` (Azure input), `garmin_pipeline_local.py` (local input) | `preprocessing/garmin/`          |
 | Retinal photography: iCare Eidon              | `eidon/`           | `process_eidon.py`                                                           |                                  |
