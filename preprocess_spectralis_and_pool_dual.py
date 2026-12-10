@@ -9,10 +9,10 @@ from traceback import format_exc
 # Each one writes to its own tree: <output_folder>/<label>/<subfolder>/converted
 dicom_executables = {
     "converter-a": os.path.abspath(
-        "C:\\Users\\b2aiUsr\\Downloads\\spx-dicom-converter\\spx-dicom-converter\\SP-X_DICOM_Converter.exe"
+        "C:\\Users\\b2aiUsr\\Downloads\\spx-dicom-converter-2\\1.0.2.0\\SP-X_DICOM_Converter.exe"
     ),
     "converter-b": os.path.abspath(
-        "C:\\Users\\b2aiUsr\\Downloads\\spx-dicom-converter-2\\1.0.2.0\\SP-X_DICOM_Converter.exe"
+        "C:\\Users\\b2aiUsr\\Downloads\\spx-dicom-converter\\spx-dicom-converter\\SP-X_DICOM_Converter.exe"
     ),
 }
 
