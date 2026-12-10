@@ -60,9 +60,25 @@ def main():
                 output_dir = os.path.join(temp_output_dir, "converted")
 
                 print(f"[{label}] Running executable for folder {folder_name}")
-                return_code = subprocess.call([executable, source_dir, output_dir])
-                if return_code != 0:
-                    raise RuntimeError(f"{executable} exited with code {return_code}")
+                command = [executable, source_dir, output_dir]
+                result = subprocess.run(
+                    command,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                    errors="replace",
+                )
+                if result.stdout:
+                    print(result.stdout)
+                if result.stderr:
+                    print(result.stderr)
+                if result.returncode != 0:
+                    raise RuntimeError(
+                        f"{executable} exited with code {result.returncode}\n"
+                        f"Command: {subprocess.list2cmdline(command)}\n"
+                        f"--- stdout ---\n{result.stdout or '(empty)'}\n"
+                        f"--- stderr ---\n{result.stderr or '(empty)'}"
+                    )
             except Exception as e:
                 print(f"[{label}] Command failed with error: {e}")
                 error_log = format_exc()
