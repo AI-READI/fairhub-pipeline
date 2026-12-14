@@ -142,3 +142,11 @@ You will need the following installed on your system:
 
 This work is licensed under
 [MIT](https://opensource.org/licenses/mit). See [LICENSE](https://github.com/AI-READI/pipeline/blob/main/LICENSE) for more information.
+
+## Funding
+
+This work was supported by grant 1OT2OD032644 from The National Institutes of Health (NIH).
+
+## How to cite
+
+If you use this code, please cite this repository following the instructions in the [CITATION.cff](CITATION.cff) file.
