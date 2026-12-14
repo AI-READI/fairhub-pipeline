@@ -66,6 +66,16 @@
       "type": "Person"
     },
     {
+      "affiliation": {
+        "name": "Fair Data Innovations Hub, California Medical Innovations Institute",
+        "type": "Organization"
+      },
+      "familyName": "Patel",
+      "id": "https://orcid.org/0000-0002-0307-262X",
+      "givenName": "Bhavesh",
+      "type": "Person"
+    },
+    {
       "roleName": "Developer",
       "schema:author": "https://orcid.org/0000-0003-2829-8032",
       "type": "Role"
@@ -88,11 +98,14 @@
   ],
   "contributor": [
     {
-      "id": "_:contributor_1",
+      "id": "https://aireadi.org",
       "givenName": "AI-READI Consortium",
       "type": "Person"
     }
   ],
+  "codemeta:isSourceCodeOf": {
+    "id": "Fairhub.io"
+  },
   "codeRepository": "https://github.com/AI-READI/fairhub-pipeline",
   "dateCreated": "2023-11-18",
   "description": "Data processing scripts for the AI-READI dataset",

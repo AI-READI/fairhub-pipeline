@@ -20,6 +20,9 @@ authors:
   - given-names: Arash
     family-names: Alavi
     affiliation: Stanford University
+  - given-names: Bhavesh
+    family-names: Patel
+    affiliation: Fair Data Innovations Hub, California Medical Innovations Institute
 cff-version: 1.2.0
 message: If you use this software, please cite it using the metadata from this file.
 type: software
