@@ -27,7 +27,7 @@
     },
     {
       "affiliation": {
-        "name": "University of Washington: Seattle",
+        "name": "University of Washington",
         "type": "Organization"
       },
       "familyName": "Gim",
@@ -37,7 +37,7 @@
     },
     {
       "affiliation": {
-        "name": "University of Washington: Seattle",
+        "name": "University of Washington",
         "type": "Organization"
       },
       "familyName": "Shaffer",
@@ -93,17 +93,21 @@
       "type": "Person"
     }
   ],
-  "codemeta:isSourceCodeOf": {
-    "id": "Fairhub.io"
-  },
   "codeRepository": "https://github.com/AI-READI/fairhub-pipeline",
   "dateCreated": "2023-11-18",
   "description": "Data processing scripts for the AI-READI dataset",
   "developmentStatus": "inactive",
+  "funder": {
+    "name": "National Institutes of Health",
+    "type": "Organization"
+  },
+  "funding": "1OT2OD032644",
   "issueTracker": "https://github.com/AI-READI/fairhub-pipeline/issues",
   "keywords": [
     "AI-READI",
-    "Data Processing"
+    "Data Processing",
+    "Type 2 Diabetes",
+    "Bridge2AI"
   ],
   "license": "https://spdx.org/licenses/MIT",
   "operatingSystem": [
@@ -116,6 +120,6 @@
     "Batchfile",
     "Shell"
   ],
-  "version": "v1",
+  "version": "1.0.0",
   "type": "SoftwareSourceCode"
 }
