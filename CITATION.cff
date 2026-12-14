@@ -10,10 +10,10 @@ authors:
     affiliation: Fair Data Innovations Hub, California Medical Innovations Institute
   - given-names: Nayoon
     family-names: Gim
-    affiliation: "University of Washington: Seattle"
+    affiliation: University of Washington
   - given-names: Jamie
     family-names: Shaffer
-    affiliation: "University of Washington: Seattle"
+    affiliation: University of Washington
   - given-names: Amir
     family-names: Bahmani
     affiliation: Stanford University
@@ -27,6 +27,8 @@ abstract: Data processing scripts for the AI-READI dataset
 keywords:
   - AI-READI
   - Data Processing
+  - Type 2 Diabetes
+  - Bridge2AI
 license: MIT
 repository-code: https://github.com/AI-READI/fairhub-pipeline
-version: v1
+version: 1.0.0
