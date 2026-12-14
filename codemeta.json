@@ -74,26 +74,6 @@
       "id": "https://orcid.org/0000-0002-0307-262X",
       "givenName": "Bhavesh",
       "type": "Person"
-    },
-    {
-      "roleName": "Developer",
-      "schema:author": "https://orcid.org/0000-0003-2829-8032",
-      "type": "Role"
-    },
-    {
-      "roleName": "Developer",
-      "schema:author": "https://orcid.org/0000-0003-2829-8032",
-      "type": "Role"
-    },
-    {
-      "roleName": "Developer",
-      "schema:author": "https://orcid.org/0009-0001-6902-097X",
-      "type": "Role"
-    },
-    {
-      "roleName": "Developer",
-      "schema:author": "https://orcid.org/0009-0001-6902-097X",
-      "type": "Role"
     }
   ],
   "contributor": [
